@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # Long-Term Memory (Relational Database)
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: researchos
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: researchdb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Vector Database for Paper Embeddings
+  chromadb:
+    image: chromadb/chroma:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma_data:/chroma/chroma
+
+volumes:
+  postgres_data:
+  chroma_data:
